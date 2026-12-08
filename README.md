@@ -57,7 +57,7 @@ Wil je liever een map op je server dan een Docker-volume? Vervang dan `projectkl
 
 ```bash
 docker compose exec projectkluis python -m app.cli list-users
-docker compose exec projectkluis python -m app.cli reset-password rob@example.com
+docker compose exec projectkluis python -m app.cli reset-password jij@example.com
 docker compose exec projectkluis python -m app.cli create-user "Naam" naam@example.com
 ```
 
