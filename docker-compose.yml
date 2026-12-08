@@ -1,0 +1,18 @@
+services:
+  projectkluis:
+    build: .
+    image: projectkluis:latest
+    container_name: projectkluis
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - projectkluis-data:/data
+    environment:
+      # Hoe lang je ingelogd blijft in de web-app (dagen)
+      PK_SESSION_DAYS: "30"
+      # Maximale grootte van een offerte-bijlage (MB)
+      PK_MAX_UPLOAD_MB: "20"
+
+volumes:
+  projectkluis-data:
