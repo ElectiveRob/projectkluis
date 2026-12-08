@@ -71,7 +71,7 @@ De app heeft een login met gehashte wachtwoorden (bcrypt), tokens die je kunt in
 
 ## Cloudflare Tunnel (van buitenaf bereikbaar, bijvoorbeeld voor een AI-agent)
 
-Met een Cloudflare Tunnel maakt de Pi zelf een uitgaande verbinding naar Cloudflare. Je krijgt een adres als `https://kluis.jouwdomein.nl` met automatisch HTTPS, en je hoeft geen poorten open te zetten op je router. De tunnel draait als extra container (`cloudflared`) en is optioneel: zonder het profiel `tunnel` start alleen de app.
+Met een Cloudflare Tunnel maakt je server zelf een uitgaande verbinding naar Cloudflare. Je krijgt een adres als `https://kluis.jouwdomein.nl` met automatisch HTTPS, en je hoeft geen poorten open te zetten op je router. De tunnel draait als extra container (`cloudflared`) en is optioneel: zonder het profiel `tunnel` start alleen de app.
 
 **Wat je nodig hebt:** een (gratis) Cloudflare-account en een eigen domein waarvan de DNS bij Cloudflare staat.
 
@@ -79,7 +79,7 @@ Met een Cloudflare Tunnel maakt de Pi zelf een uitgaande verbinding naar Cloudfl
 
 1. Ga naar [one.dash.cloudflare.com](https://one.dash.cloudflare.com) (Zero Trust). De eerste keer kies je een teamnaam en het gratis plan.
 2. Ga naar **Networks → Tunnels** en klik op **Create a tunnel**.
-3. Kies **Cloudflared**, geef de tunnel een naam (bijvoorbeeld `projectkluis-pi`) en klik op **Save tunnel**.
+3. Kies **Cloudflared**, geef de tunnel een naam (bijvoorbeeld `projectkluis`) en klik op **Save tunnel**.
 4. Kies bij de installatie-instructies **Docker**. Je ziet een commando met `--token eyJ...`. Kopieer alleen het lange token (alles na `--token`). Het commando zelf hoef je niet uit te voeren.
 5. Klik op **Next** en voeg een **Public hostname** toe (in nieuwere versies van het dashboard heet dit *Published application route*):
    * **Subdomain:** bijvoorbeeld `kluis`
@@ -88,7 +88,7 @@ Met een Cloudflare Tunnel maakt de Pi zelf een uitgaande verbinding naar Cloudfl
    * **URL:** `projectkluis:8000` (de naam van de app-container in Docker, niet `localhost`)
 6. Sla op.
 
-### 2. Token op de Pi zetten en starten
+### 2. Token op de server zetten en starten
 
 ```bash
 cd projectkluis

@@ -19,7 +19,7 @@ services:
   #   docker compose --profile tunnel up -d
   # Zet je tunneltoken in .env (zie .env.example en de README).
   cloudflared:
-    image: cloudflare/cloudflared:latest   # multi-arch, werkt op Raspberry Pi (arm64)
+    image: cloudflare/cloudflared:latest   # multi-arch: amd64, arm64 en arm
     container_name: projectkluis-tunnel
     profiles: ["tunnel"]
     restart: unless-stopped
