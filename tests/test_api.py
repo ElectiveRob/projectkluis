@@ -4,15 +4,15 @@ def test_requires_auth(client):
 
 
 def test_setup_only_once_and_login(client):
-    body = {"name": "Rob", "email": "Rob@Example.com", "password": "geheim123"}
+    body = {"name": "Sanne", "email": "Sanne@Example.com", "password": "geheim123"}
     assert client.post("/api/v1/auth/setup", json=body).status_code == 201
     assert client.post("/api/v1/auth/setup", json=body).status_code == 409
-    assert client.post("/api/v1/auth/login", json={"email": "rob@example.com", "password": "fout1234"}).status_code == 401
-    r = client.post("/api/v1/auth/login", json={"email": "rob@example.com", "password": "geheim123"})
+    assert client.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "fout1234"}).status_code == 401
+    r = client.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "geheim123"})
     assert r.status_code == 200
     tok = r.json()["token"]
     h = {"Authorization": f"Bearer {tok}"}
-    assert client.get("/api/v1/auth/me", headers=h).json()["name"] == "Rob"
+    assert client.get("/api/v1/auth/me", headers=h).json()["name"] == "Sanne"
     assert client.post("/api/v1/auth/logout", headers=h).status_code == 204
     assert client.get("/api/v1/auth/me", headers=h).status_code == 401
 
@@ -43,7 +43,7 @@ def test_project_crud_and_priority(authed):
         "/api/v1/projects",
         json={"title": "CV-ketel", "category": "house", "urgency": "must", "value_score": 3, "target_date": "2027-01-15"},
     ).json()
-    assert boiler["created_by"] == "Rob"
+    assert boiler["created_by"] == "Sanne"
     lst = authed.get("/api/v1/projects").json()
     assert [p["title"] for p in lst] == ["CV-ketel", "Keuken"]
     assert lst[0]["priority_rank"] == 1
@@ -151,6 +151,6 @@ def test_openapi_and_frontend(client):
 
 def test_login_rate_limit(authed):
     for _ in range(10):
-        authed.post("/api/v1/auth/login", json={"email": "rob@example.com", "password": "verkeerd1"})
-    r = authed.post("/api/v1/auth/login", json={"email": "rob@example.com", "password": "geheim123"})
+        authed.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "verkeerd1"})
+    r = authed.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "geheim123"})
     assert r.status_code == 429

@@ -14,5 +14,20 @@ services:
       # Maximale grootte van een offerte-bijlage (MB)
       PK_MAX_UPLOAD_MB: "20"
 
+  # Optioneel: Cloudflare Tunnel om de app veilig van buitenaf bereikbaar te maken,
+  # zonder poorten open te zetten op je router. Start alleen met het profiel "tunnel":
+  #   docker compose --profile tunnel up -d
+  # Zet je tunneltoken in .env (zie .env.example en de README).
+  cloudflared:
+    image: cloudflare/cloudflared:latest   # multi-arch: amd64, arm64 en arm
+    container_name: projectkluis-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - projectkluis
+
 volumes:
   projectkluis-data:

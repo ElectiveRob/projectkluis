@@ -62,8 +62,8 @@ class UserOut(Orm):
 
 
 class UserCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=100, examples=["Rob"])
-    email: str = Field(min_length=3, max_length=200, examples=["rob@example.com"])
+    name: str = Field(min_length=1, max_length=100, examples=["Sanne"])
+    email: str = Field(min_length=3, max_length=200, examples=["sanne@example.com"])
     password: str = Field(min_length=8, max_length=200, description="Minimaal 8 tekens.")
 
 
