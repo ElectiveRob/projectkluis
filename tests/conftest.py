@@ -20,7 +20,7 @@ def client(tmp_path, monkeypatch):
 
 @pytest.fixture()
 def authed(client):
-    r = client.post("/api/v1/auth/setup", json={"name": "Rob", "email": "rob@example.com", "password": "geheim123"})
+    r = client.post("/api/v1/auth/setup", json={"name": "Sanne", "email": "sanne@example.com", "password": "geheim123"})
     assert r.status_code == 201
     client.headers["Authorization"] = f"Bearer {r.json()['token']}"
     return client
