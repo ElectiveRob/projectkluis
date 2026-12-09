@@ -40,7 +40,6 @@ def _common(p: Project, rank: int) -> dict:
         description=p.description,
         status=p.status,
         urgency=p.urgency,
-        value_score=p.value_score,
         target_date=p.target_date,
         target_note=p.target_note,
         cost_min_cents=p.cost_min_cents,

@@ -64,12 +64,11 @@ def payback(p: Project) -> dict | None:
 
 
 def priority_key(p: Project):
-    """Sorteersleutel: open projecten eerst, dan urgentie, waarde (hoog eerst), datum."""
+    """Sorteersleutel: open projecten eerst, dan urgentie, dan datum."""
     closed = p.status in CLOSED_STATUSES
     return (
         closed,
         URGENCY_RANK.get(p.urgency, 9),
-        -(p.value_score or 0),
         p.target_date or date.max,
         p.id,
     )

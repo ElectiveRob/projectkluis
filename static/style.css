@@ -103,7 +103,6 @@ h2 { font-size: 17px; margin: 0 0 10px; }
 .badge.wish { color: var(--wish); border-color: currentColor; }
 .badge.good { color: var(--pro); border-color: currentColor; }
 .badge.bad { color: var(--con); border-color: currentColor; }
-.stars { color: var(--accent); letter-spacing: 1px; font-size: 13px; }
 
 .toolbar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
@@ -160,17 +159,6 @@ textarea { min-height: 90px; resize: vertical; }
 .big-number { font-size: 30px; font-weight: 700; }
 .payback-ok { color: var(--pro); }
 .payback-bad { color: var(--con); }
-
-table.totals { width: 100%; border-collapse: collapse; font-size: 15px; }
-table.totals th, table.totals td { padding: 8px 4px; border-top: 1px solid var(--line); text-align: right; }
-table.totals th:first-child, table.totals td:first-child { text-align: left; }
-table.totals thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: 13px; }
-
-.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 6px 0 2px; }
-.bar span { display: block; height: 100%; }
-.bar .must { background: var(--must); }
-.bar .soon { background: var(--soon); }
-.bar .wish { background: var(--wish); }
 
 .token-box { font-family: ui-monospace, monospace; word-break: break-all; background: var(--bg); padding: 10px; border-radius: 8px; border: 1px dashed var(--brand); }
 

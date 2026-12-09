@@ -24,7 +24,7 @@ Maak in de app onder **Instellingen → API-tokens** een persoonlijk token aan e
 * Bedragen zijn **hele eurocenten** (`*_cents`), bijv. `650000` = € 6.500,00.
 * Datums zijn `YYYY-MM-DD`.
 * `PATCH` wijzigt alleen de meegestuurde velden.
-* Prioriteit = urgentie (`must` > `soon` > `wish`), dan waarde (1-5, hoog eerst), dan gewenste datum.
+* Prioriteit = urgentie (`must` > `soon` > `wish`), dan gewenste datum.
 * Terugverdientijd in jaren = (investering − subsidie) / besparing per jaar.
 
 ### Handig voor een agent

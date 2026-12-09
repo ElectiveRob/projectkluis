@@ -43,7 +43,6 @@ URGENCY_DOC = (
     "Hoe dringend: `must` (moet, bijv. kapotte cv-ketel), `soon` (moet binnenkort), "
     "`wish` (wens, bijv. nieuwe keuken)."
 )
-VALUE_DOC = "Hoeveel waarde het project toevoegt, 1 (weinig) t/m 5 (heel veel)."
 CENTS_DOC = "Bedrag in hele eurocenten (EUR). Voorbeeld: 650000 = € 6.500,00."
 
 
@@ -201,7 +200,6 @@ class ProjectBase(BaseModel):
     description: str = Field("", max_length=20000)
     status: Status = Field(Status.idea, description=STATUS_DOC)
     urgency: Urgency = Field(Urgency.wish, description=URGENCY_DOC)
-    value_score: int = Field(3, ge=1, le=5, description=VALUE_DOC)
     target_date: date | None = Field(None, description="Gewenste datum of deadline.")
     target_note: str = Field("", max_length=200, description='Vrije omschrijving van de timing, bijv. "voor de zomer".')
     cost_min_cents: int | None = Field(None, ge=0, description="Kostenraming, ondergrens. " + CENTS_DOC)
@@ -223,7 +221,6 @@ class ProjectUpdate(BaseModel):
     description: str | None = Field(None, max_length=20000)
     status: Status | None = Field(None, description=STATUS_DOC)
     urgency: Urgency | None = Field(None, description=URGENCY_DOC)
-    value_score: int | None = Field(None, ge=1, le=5, description=VALUE_DOC)
     target_date: date | None = None
     target_note: str | None = Field(None, max_length=200)
     cost_min_cents: int | None = Field(None, ge=0, description=CENTS_DOC)

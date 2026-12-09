@@ -50,7 +50,6 @@ class Project(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(20), default="idea")
     urgency: Mapped[str] = mapped_column(String(20), default="wish")
-    value_score: Mapped[int] = mapped_column(Integer, default=3)
     target_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     target_note: Mapped[str] = mapped_column(String(200), default="")
     cost_min_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)

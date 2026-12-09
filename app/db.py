@@ -1,6 +1,6 @@
 from collections.abc import Iterator
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from . import config
@@ -43,6 +43,16 @@ def init_db(url: str | None = None) -> None:
     from . import models  # noqa: F401  (registreert de tabellen)
 
     Base.metadata.create_all(engine)
+    _migrate(engine)
+
+
+def _migrate(eng) -> None:
+    """Kleine schema-aanpassingen voor bestaande databases."""
+    columns = {c["name"] for c in inspect(eng).get_columns("project")}
+    if "value_score" in columns:
+        # De waarde-score (1-5) is vervallen; prioriteit is nu urgentie en datum.
+        with eng.begin() as conn:
+            conn.execute(text("ALTER TABLE project DROP COLUMN value_score"))
 
 
 def get_db() -> Iterator[Session]:
