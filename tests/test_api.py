@@ -37,11 +37,11 @@ def test_second_user_and_api_token(authed):
 def test_project_crud_and_priority(authed):
     kitchen = authed.post(
         "/api/v1/projects",
-        json={"title": "Keuken", "category": "house", "urgency": "wish", "value_score": 5, "cost_min_cents": 1500000, "cost_max_cents": 2500000},
+        json={"title": "Keuken", "category": "house", "urgency": "wish", "cost_min_cents": 1500000, "cost_max_cents": 2500000},
     ).json()
     boiler = authed.post(
         "/api/v1/projects",
-        json={"title": "CV-ketel", "category": "house", "urgency": "must", "value_score": 3, "target_date": "2027-01-15"},
+        json={"title": "CV-ketel", "category": "house", "urgency": "must", "target_date": "2027-01-15"},
     ).json()
     assert boiler["created_by"] == "Sanne"
     lst = authed.get("/api/v1/projects").json()
@@ -159,3 +159,23 @@ def test_login_rate_limit(authed):
         authed.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "verkeerd1"})
     r = authed.post("/api/v1/auth/login", json={"email": "sanne@example.com", "password": "geheim123"})
     assert r.status_code == 429
+
+
+def test_migration_drops_value_score(tmp_path, monkeypatch):
+    """Een bestaande database met de oude kolom value_score blijft werken."""
+    import sqlite3
+
+    from sqlalchemy import inspect
+
+    from app import config, db
+
+    db_path = tmp_path / "old.db"
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(config, "UPLOAD_DIR", tmp_path / "uploads")
+    db.init_db(f"sqlite:///{db_path}")
+    db.engine.dispose()
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("ALTER TABLE project ADD COLUMN value_score INTEGER NOT NULL DEFAULT 3")
+
+    db.init_db(f"sqlite:///{db_path}")
+    assert "value_score" not in {c["name"] for c in inspect(db.engine).get_columns("project")}

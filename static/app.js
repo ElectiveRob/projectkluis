@@ -43,7 +43,6 @@ function fmtDate(d) {
   if (!d) return "";
   return new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 }
-const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 const options = (map, sel) => Object.entries(map).map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
 
 function toast(msg) {
@@ -192,7 +191,6 @@ function projectCard(p) {
       <div class="meta">
         <span class="badge ${p.urgency}">${URGENCIES[p.urgency]}</span>
         <span class="badge">${STATUSES[p.status]}</span>
-        <span class="stars" title="Waarde ${p.value_score} van 5">${stars(p.value_score)}</span>
         ${date ? `<span class="small muted">📅 ${esc(date)}</span>` : ""}
         ${p.payback_years != null ? `<span class="badge" title="Terugverdientijd">↺ ${p.payback_years.toLocaleString("nl-NL")} jr</span>` : ""}
         ${p.pro_count || p.con_count ? `<span class="small muted">+${p.pro_count} / −${p.con_count}</span>` : ""}
@@ -224,7 +222,7 @@ async function viewList() {
 // ---------- Project bewerken / nieuw ----------
 async function viewEdit(id) {
   const p = id ? await api("GET", `/projects/${id}`) : {
-    title: "", category: "other", description: "", status: "idea", urgency: "wish", value_score: 3,
+    title: "", category: "other", description: "", status: "idea", urgency: "wish",
     target_date: null, target_note: "", cost_min_cents: null, cost_max_cents: null, link: "",
   };
   $app.innerHTML = `
@@ -235,10 +233,7 @@ async function viewEdit(id) {
         <div><label for="category">Categorie</label><select id="category" name="category">${options(CATEGORIES, p.category)}</select></div>
         <div><label for="status">Status</label><select id="status" name="status">${options(STATUSES, p.status)}</select></div>
       </div>
-      <div class="grid2">
-        <div><label for="urgency">Urgentie</label><select id="urgency" name="urgency">${options(URGENCIES, p.urgency)}</select></div>
-        <div><label for="value_score">Waarde (1-5)</label><select id="value_score" name="value_score">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}"${n === p.value_score ? " selected" : ""}>${stars(n)} ${n}</option>`).join("")}</select></div>
-      </div>
+      <label for="urgency">Urgentie</label><select id="urgency" name="urgency">${options(URGENCIES, p.urgency)}</select>
       <div class="hint">Moet = noodzakelijk (kapotte cv-ketel), Wens = leuk om te hebben (nieuwe keuken).</div>
       <div class="grid2">
         <div><label for="cmin">Kosten vanaf (€)</label><input id="cmin" name="cost_min" inputmode="decimal" value="${centsToInput(p.cost_min_cents)}" placeholder="4.000"></div>
@@ -258,7 +253,7 @@ async function viewEdit(id) {
   onSubmit(document.getElementById("f"), async (d) => {
     const body = {
       title: d.title.trim(), category: d.category, status: d.status, urgency: d.urgency,
-      value_score: +d.value_score, description: d.description, link: d.link.trim(),
+      description: d.description, link: d.link.trim(),
       target_date: d.target_date || null, target_note: d.target_note.trim(),
       cost_min_cents: parseMoney(d.cost_min), cost_max_cents: parseMoney(d.cost_max),
     };
@@ -292,7 +287,6 @@ async function viewProject(id) {
         <span class="badge ${p.urgency}">${URGENCIES[p.urgency]}</span>
         <span class="badge">${STATUSES[p.status]}</span>
         <span class="badge">${CATEGORIES[p.category]}</span>
-        <span class="stars">${stars(p.value_score)}</span>
       </div>
       <dl class="kv">
         <dt>Prioriteit</dt><dd>#${p.priority_rank}</dd>

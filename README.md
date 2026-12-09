@@ -1,6 +1,6 @@
 # Projectkluis
 
-Een gedeelde lijst van grote uitgaven voor twee personen: een nieuwe auto, een airco, een thuisbatterij, de cv-ketel of een nieuwe keuken. Per project leg je vast hoe urgent en waardevol het is, wat het ongeveer kost, welke offertes er zijn, wat de plus- en minpunten zijn en, bij verduurzaming, in hoeveel jaar het zich terugverdient.
+Een gedeelde lijst van grote uitgaven voor twee personen: een nieuwe auto, een airco, een thuisbatterij, de cv-ketel of een nieuwe keuken. Per project leg je vast hoe urgent het is, wat het ongeveer kost, welke offertes er zijn, wat de plus- en minpunten zijn en, bij verduurzaming, in hoeveel jaar het zich terugverdient.
 
 * **Mobile first** web-app, ook te installeren op je beginscherm (PWA-manifest).
 * **Eén Docker container** met een SQLite-database op een volume, dus data blijft bewaard.
@@ -144,7 +144,7 @@ Een agent koppel je daarna aan `https://kluis.jouwdomein.nl/api/v1` met een eige
 | Onderdeel | Wat je kunt |
 |---|---|
 | Projecten | Titel, categorie (auto, huis, duurzaam, overig), omschrijving, link, status (idee, uitzoeken, offertes, gepland, bezig, klaar, afgevallen), gewenste datum of omschrijving ("voor de zomer") |
-| Prioriteit | Urgentie (moet, binnenkort, wens) plus waarde-score 1-5. De lijst sorteert op urgentie, dan waarde, dan datum, en toont een rangnummer |
+| Prioriteit | Urgentie (moet, binnenkort, wens). De lijst sorteert op urgentie, dan datum, en toont een rangnummer |
 | Kosten | Raming met minimum en maximum; offertes met leverancier, bedrag, datum, geldig tot, notitie en PDF/foto-bijlage; één offerte markeren als gekozen |
 | Afweging | Plus- en minpunten met gewicht (1-3) en een saldo |
 | Duurzaamheid | Investering, subsidie, besparing per jaar en levensduur; berekent terugverdientijd en netto opbrengst over de levensduur |
@@ -183,7 +183,6 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/jso
     "title": "Thuisbatterij",
     "category": "sustainable",
     "urgency": "soon",
-    "value_score": 4,
     "cost_min_cents": 500000,
     "cost_max_cents": 700000,
     "sustainability": {"annual_savings_cents": 60000, "lifetime_years": 15}

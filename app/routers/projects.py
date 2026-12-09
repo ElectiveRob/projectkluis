@@ -76,7 +76,7 @@ def _check_cost_range(lo: int | None, hi: int | None) -> None:
     "",
     response_model=list[ProjectSummaryOut],
     summary="Projecten zoeken en sorteren",
-    description="Standaard gesorteerd op prioriteit: open projecten eerst, dan urgentie (must > soon > wish), dan waarde (hoog eerst), dan gewenste datum.",
+    description="Standaard gesorteerd op prioriteit: open projecten eerst, dan urgentie (must > soon > wish), dan gewenste datum.",
 )
 def list_projects(
     db: Session = Depends(get_db),

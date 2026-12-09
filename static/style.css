@@ -103,7 +103,6 @@ h2 { font-size: 17px; margin: 0 0 10px; }
 .badge.wish { color: var(--wish); border-color: currentColor; }
 .badge.good { color: var(--pro); border-color: currentColor; }
 .badge.bad { color: var(--con); border-color: currentColor; }
-.stars { color: var(--accent); letter-spacing: 1px; font-size: 13px; }
 
 .toolbar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
