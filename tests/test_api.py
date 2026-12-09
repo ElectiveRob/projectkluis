@@ -145,7 +145,12 @@ def test_openapi_and_frontend(client):
     spec = client.get("/api/openapi.json").json()
     assert "/api/v1/projects" in spec["paths"]
     assert spec["components"]["securitySchemes"]
-    assert client.get("/").status_code == 200
+    home = client.get("/")
+    assert home.status_code == 200
+    # De web-app opent op de projectenlijst; er is geen aparte overzichtspagina meer.
+    assert 'href="#/" data-tab="list"' in home.text
+    assert "#/overzicht" not in home.text
+    assert "#/overzicht" not in client.get("/static/app.js").text
     assert client.get("/healthz").json() == {"ok": True}
 
 

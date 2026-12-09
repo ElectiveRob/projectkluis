@@ -93,7 +93,6 @@ const routes = [
   [/^#\/nieuw$/, () => viewEdit(null), true],
   [/^#\/p\/(\d+)$/, (id) => viewProject(+id), true],
   [/^#\/p\/(\d+)\/bewerken$/, (id) => viewEdit(+id), true],
-  [/^#\/overzicht$/, viewSummary, true],
   [/^#\/instellingen$/, viewSettings, true],
 ];
 
@@ -110,7 +109,7 @@ async function render() {
       return;
     }
     document.getElementById("tabbar").hidden = !needsAuth;
-    const tab = hash.startsWith("#/overzicht") ? "summary" : hash.startsWith("#/instellingen") ? "settings" : "list";
+    const tab = hash.startsWith("#/instellingen") ? "settings" : "list";
     document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     try {
       await fn(...m.slice(1));
@@ -451,35 +450,6 @@ async function viewProject(id) {
     if (!confirm(`"${p.title}" definitief verwijderen?`)) return;
     await api("DELETE", base); toast("Verwijderd"); location.hash = "#/";
   }));
-}
-
-// ---------- Overzicht ----------
-async function viewSummary() {
-  const s = await api("GET", "/summary");
-  const yearLabel = (y) => (y == null ? "Zonder datum" : String(y));
-  const range = (t) => (t.count ? moneyRange(t.min_cents, t.max_cents) : "–");
-  $app.innerHTML = `
-    <h1>Overzicht</h1>
-    <p class="muted">${s.open_project_count} open project${s.open_project_count === 1 ? "" : "en"}. Kosten op basis van gekozen offerte, anders de raming.</p>
-    ${s.by_year.map((b) => {
-      const tot = b.total.max_cents || 1;
-      return `
-      <div class="card">
-        <h2>${yearLabel(b.year)} <span class="muted small">· ${b.total.count} project${b.total.count === 1 ? "" : "en"}</span></h2>
-        <div class="big-number">${esc(range(b.total))}</div>
-        <div class="bar" aria-hidden="true">${["must", "soon", "wish"].map((k) => `<span class="${k}" style="width:${(b[k].max_cents / tot) * 100}%"></span>`).join("")}</div>
-        <table class="totals">
-          <thead><tr><th>Urgentie</th><th>Aantal</th><th>Kosten</th></tr></thead>
-          <tbody>${["must", "soon", "wish"].map((k) => `<tr><td><span class="badge ${k}">${URGENCIES[k]}</span></td><td>${b[k].count}</td><td>${esc(range(b[k]))}</td></tr>`).join("")}</tbody>
-        </table>
-        ${b.unknown_cost_count ? `<p class="small muted">${b.unknown_cost_count} project(en) zonder bekende kosten.</p>` : ""}
-      </div>`;
-    }).join("") || `<div class="empty">Nog geen open projecten.</div>`}
-    <div class="card">
-      <h2>Per status</h2>
-      <dl class="kv">${Object.entries(s.by_status).map(([k, v]) => `<dt>${STATUSES[k]}</dt><dd>${v}</dd>`).join("")}</dl>
-    </div>
-    ${s.top_priorities.length ? `<h2>Top-prioriteiten</h2>${s.top_priorities.slice(0, 5).map(projectCard).join("")}` : ""}`;
 }
 
 // ---------- Instellingen ----------

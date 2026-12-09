@@ -161,17 +161,6 @@ textarea { min-height: 90px; resize: vertical; }
 .payback-ok { color: var(--pro); }
 .payback-bad { color: var(--con); }
 
-table.totals { width: 100%; border-collapse: collapse; font-size: 15px; }
-table.totals th, table.totals td { padding: 8px 4px; border-top: 1px solid var(--line); text-align: right; }
-table.totals th:first-child, table.totals td:first-child { text-align: left; }
-table.totals thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: 13px; }
-
-.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 6px 0 2px; }
-.bar span { display: block; height: 100%; }
-.bar .must { background: var(--must); }
-.bar .soon { background: var(--soon); }
-.bar .wish { background: var(--wish); }
-
 .token-box { font-family: ui-monospace, monospace; word-break: break-all; background: var(--bg); padding: 10px; border-radius: 8px; border: 1px dashed var(--brand); }
 
 .empty { text-align: center; padding: 40px 10px; color: var(--muted); }

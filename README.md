@@ -148,7 +148,7 @@ Een agent koppel je daarna aan `https://kluis.jouwdomein.nl/api/v1` met een eige
 | Kosten | Raming met minimum en maximum; offertes met leverancier, bedrag, datum, geldig tot, notitie en PDF/foto-bijlage; één offerte markeren als gekozen |
 | Afweging | Plus- en minpunten met gewicht (1-3) en een saldo |
 | Duurzaamheid | Investering, subsidie, besparing per jaar en levensduur; berekent terugverdientijd en netto opbrengst over de levensduur |
-| Overzicht | Geplande uitgaven per jaar, uitgesplitst naar moet, binnenkort en wens; aantallen per status; top-prioriteiten |
+| Overzicht (API) | `GET /api/v1/summary` geeft geplande uitgaven per jaar, uitgesplitst naar moet, binnenkort en wens; aantallen per status; top-prioriteiten. Handig voor een agent; de web-app opent direct op de projectenlijst |
 | Samen | Meerdere accounts op één gedeelde lijst; per project zie je wie het aanmaakte en als laatste wijzigde |
 | API | REST API onder `/api/v1`, documentatie op `/api/docs`, persoonlijke API-tokens |
 | Back-up | JSON-export van alles |
