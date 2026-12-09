@@ -63,10 +63,7 @@ docker compose exec projectkluis python -m app.cli create-user "Naam" naam@examp
 
 ### Buiten de deur gebruiken
 
-De app heeft een login met gehashte wachtwoorden (bcrypt), tokens die je kunt intrekken en een limiet op mislukte inlogpogingen. Zet hem toch niet direct op internet (geen poort openzetten op je router), maar:
-
-* gebruik hem thuis of via een VPN (bijvoorbeeld Tailscale of WireGuard), of
-* zet er een reverse proxy met HTTPS voor (Caddy, Traefik, Nginx Proxy Manager).
+De app heeft een login met gehashte wachtwoorden (bcrypt), tokens die je kunt intrekken en een limiet op mislukte inlogpogingen. Zet hem toch niet op internet (geen poort openzetten op je router), maar gebruik hem thuis of via een VPN (bijvoorbeeld Tailscale of WireGuard).
 
 ## Wat zit erin (versie 0.1, MVP)
 
