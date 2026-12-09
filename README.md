@@ -66,78 +66,7 @@ docker compose exec projectkluis python -m app.cli create-user "Naam" naam@examp
 De app heeft een login met gehashte wachtwoorden (bcrypt), tokens die je kunt intrekken en een limiet op mislukte inlogpogingen. Zet hem toch niet direct op internet (geen poort openzetten op je router), maar:
 
 * gebruik hem thuis of via een VPN (bijvoorbeeld Tailscale of WireGuard), of
-* gebruik een **Cloudflare Tunnel** (zit al in `docker-compose.yml`, zie hieronder), of
-* zet er een andere reverse proxy met HTTPS voor (Caddy, Traefik, Nginx Proxy Manager).
-
-## Cloudflare Tunnel (van buitenaf bereikbaar, bijvoorbeeld voor een AI-agent)
-
-Met een Cloudflare Tunnel maakt je server zelf een uitgaande verbinding naar Cloudflare. Je krijgt een adres als `https://kluis.jouwdomein.nl` met automatisch HTTPS, en je hoeft geen poorten open te zetten op je router. De tunnel draait als extra container (`cloudflared`) en is optioneel: zonder het profiel `tunnel` start alleen de app.
-
-**Wat je nodig hebt:** een (gratis) Cloudflare-account en een eigen domein waarvan de DNS bij Cloudflare staat.
-
-### 1. Tunnel aanmaken in het Cloudflare-dashboard
-
-1. Ga naar [one.dash.cloudflare.com](https://one.dash.cloudflare.com) (Zero Trust). De eerste keer kies je een teamnaam en het gratis plan.
-2. Ga naar **Networks → Tunnels** en klik op **Create a tunnel**.
-3. Kies **Cloudflared**, geef de tunnel een naam (bijvoorbeeld `projectkluis`) en klik op **Save tunnel**.
-4. Kies bij de installatie-instructies **Docker**. Je ziet een commando met `--token eyJ...`. Kopieer alleen het lange token (alles na `--token`). Het commando zelf hoef je niet uit te voeren.
-5. Klik op **Next** en voeg een **Public hostname** toe (in nieuwere versies van het dashboard heet dit *Published application route*):
-   * **Subdomain:** bijvoorbeeld `kluis`
-   * **Domain:** je eigen domein
-   * **Service type:** `HTTP`
-   * **URL:** `projectkluis:8000` (de naam van de app-container in Docker, niet `localhost`)
-6. Sla op.
-
-### 2. Token op de server zetten en starten
-
-```bash
-cd projectkluis
-cp .env.example .env
-nano .env        # vul CLOUDFLARE_TUNNEL_TOKEN=eyJ... in
-docker compose --profile tunnel up -d --build
-```
-
-Controleer of de tunnel verbonden is:
-
-```bash
-docker compose logs -f cloudflared     # zoek naar "Registered tunnel connection"
-```
-
-In het dashboard staat de tunnel daarna op **Healthy**. Open `https://kluis.jouwdomein.nl` om te testen.
-
-Bijwerken gaat voortaan met `docker compose --profile tunnel up -d --build` (anders blijft de tunnel-container gewoon draaien zoals hij was). Tunnel uitzetten: `docker compose stop cloudflared`.
-
-> Het token in `.env` geeft toegang tot je tunnel. `.env` staat in `.gitignore`; deel het bestand niet. Is het token toch uitgelekt, gebruik dan in het dashboard bij de tunnel **Refresh token** en zet het nieuwe token in `.env`.
-
-### 3. Beveiligen
-
-Met de tunnel staat de app op internet. Doe minimaal dit:
-
-* **Sterke wachtwoorden** voor beide accounts (lang en uniek, bijvoorbeeld uit een wachtwoordmanager).
-* **API-tokens per toepassing:** maak voor elke agent een eigen token en trek het in onder **Instellingen → API-tokens** zodra je het niet meer gebruikt.
-* **Poort 8000 alleen thuis:** zet nooit een port forward voor poort 8000 op je router. Wil je de app ook thuis alleen nog via de tunnel gebruiken, verander dan in `docker-compose.yml` de regel `"8000:8000"` in `"127.0.0.1:8000:8000"`.
-
-**Aangeraden: Cloudflare Access voor de web-app.** Hiermee moet je eerst bij Cloudflare inloggen (bijvoorbeeld met een eenmalige code per e-mail) voordat je de app überhaupt ziet. Een agent kan die stap niet doen, dus de API laat je door; die is al beveiligd met je API-token.
-
-1. In Zero Trust: **Access → Applications → Add an application → Self-hosted**.
-2. **Applicatie 1, de web-app:** naam `Projectkluis`, domein `kluis.jouwdomein.nl` (pad leeg). Voeg een policy toe met actie **Allow** en als regel *Emails* met jullie twee e-mailadressen. Als inlogmethode is *One-time PIN* (code per e-mail) genoeg.
-3. **Applicatie 2, de API:** naam `Projectkluis API`, domein `kluis.jouwdomein.nl` met pad `api/v1`. Voeg een policy toe met actie **Bypass** en als regel *Everyone*. Cloudflare kiest altijd de applicatie met het meest specifieke pad, dus `/api/v1/...` gaat zonder Access-login door en de rest van de site niet.
-
-Resultaat:
-
-| Adres | Wie komt erbij |
-|---|---|
-| `https://kluis.jouwdomein.nl/` (web-app, `/api/docs`) | Alleen na Cloudflare-login met jullie e-mailadres, daarna nog de gewone login van de app |
-| `https://kluis.jouwdomein.nl/api/v1/...` | Iedereen kan het adres bereiken, maar zonder geldig `Authorization: Bearer pk_...` krijg je alleen `401` |
-
-Test het met:
-
-```bash
-curl -i https://kluis.jouwdomein.nl/api/v1/summary                                 # 401 Niet ingelogd
-curl -H "Authorization: Bearer $TOKEN" https://kluis.jouwdomein.nl/api/v1/summary  # je overzicht
-```
-
-Een agent koppel je daarna aan `https://kluis.jouwdomein.nl/api/v1` met een eigen API-token (zie [API voor een agent](#api-voor-een-agent)).
+* zet er een reverse proxy met HTTPS voor (Caddy, Traefik, Nginx Proxy Manager).
 
 ## Wat zit erin (versie 0.1, MVP)
 
